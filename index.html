@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🌍 LanguageMirror</title>
+<meta name="theme-color" content="#1A6B8A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LangMirror">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#F4F9FB;--bg2:#E8F3F7;--bg3:#D2E8F0;
+  --text:#0D2D3A;--text2:#3A6070;--text3:#7AA0AE;
+  --accent:#1A6B8A;--accent-soft:#D0EAF3;--accent-dk:#0F4D65;
+  --green:#2A7A52;--green-soft:#D4EDDF;
+  --amber:#8A6010;--amber-soft:#FAF0D0;
+  --red:#A02020;--red-soft:#F5DADA;
+  --purple:#5A35A0;--purple-soft:#E8E0F7;
+  --r:16px;--rsm:10px;
+  --sh:0 2px 14px rgba(13,45,58,.08);
+  --shlg:0 8px 36px rgba(13,45,58,.14)
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.6;max-width:860px;margin:0 auto;min-height:100vh}
+.nav{background:#fff;border-bottom:1.5px solid var(--bg3);padding:0 12px;display:flex;align-items:center;position:sticky;top:0;z-index:100;box-shadow:var(--sh)}
+.logo{font-size:18px;font-weight:800;color:var(--accent);padding:13px 10px 13px 0;white-space:nowrap;flex-shrink:0}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:13px 10px;border:none;background:none;cursor:pointer;font-size:13px;font-weight:500;color:var(--text2);border-bottom:3px solid transparent;white-space:nowrap;transition:all .2s;font-family:inherit;display:flex;align-items:center;gap:4px}
+.tab:hover{color:var(--text);background:var(--bg2)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+@media(max-width:540px){.tab-text{display:none}.tab{padding:13px 9px;font-size:18px}}
+.panel{display:none;padding:18px 14px 60px}.panel.active{display:block}
+.sh{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+.stitle{font-size:22px;font-weight:800;letter-spacing:-.4px}
+.ssub{font-size:13px;color:var(--text2);margin-top:2px}
+.card{background:#fff;border-radius:var(--r);padding:18px;margin-bottom:12px;box-shadow:var(--sh);border:1px solid rgba(13,45,58,.06)}
+.ctitle{font-size:16px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:7px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:var(--rsm);border:none;cursor:pointer;font-size:14px;font-weight:600;transition:all .18s;font-family:inherit;line-height:1.3}
+.btn-p{background:var(--accent);color:#fff}
+.btn-p:hover{background:var(--accent-dk);transform:translateY(-1px)}
+.btn-s{background:var(--bg2);color:var(--text)}
+.btn-s:hover{background:var(--bg3)}
+.btn-sm{padding:7px 12px;font-size:13px}
+.btn-del{padding:6px 10px;border-radius:8px;border:none;background:var(--red-soft);color:var(--red);font-size:13px;cursor:pointer;transition:all .2s;font-family:inherit;font-weight:600}
+.btn-del:hover{background:var(--red);color:#fff}
+.finput,.fselect{width:100%;padding:12px 13px;border-radius:var(--rsm);border:2px solid var(--bg3);font-size:15px;background:#fff;color:var(--text);font-family:inherit;outline:none;transition:border-color .2s}
+.finput:focus,.fselect:focus{border-color:var(--accent)}
+.fselect{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%233A6070' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;cursor:pointer}
+.ftarea{width:100%;min-height:110px;padding:12px 13px;border-radius:var(--rsm);border:2px solid var(--bg3);font-size:15px;background:var(--bg);color:var(--text);font-family:inherit;outline:none;transition:border-color .2s;resize:vertical;line-height:1.6}
+.ftarea:focus{border-color:var(--accent)}
+.flabel{font-size:13px;font-weight:600;color:var(--text2);margin-bottom:4px;display:block}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.ffield{display:flex;flex-direction:column}
+@media(max-width:480px){.frow{grid-template-columns:1fr}}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px;margin-bottom:15px}
+.scard{background:#fff;border-radius:var(--r);padding:15px;text-align:center;box-shadow:var(--sh);border:1px solid rgba(13,45,58,.06);cursor:pointer;transition:all .2s}
+.scard:hover{transform:translateY(-2px);box-shadow:var(--shlg)}
+.sico{font-size:24px;margin-bottom:4px}
+.snum{font-size:22px;font-weight:800;color:var(--accent)}
+.slbl{font-size:12px;color:var(--text2);font-weight:500;margin-top:2px}
+.wcard{background:linear-gradient(130deg,#1A6B8A 0%,#0A3D52 100%);border-radius:var(--r);padding:20px;color:#fff;margin-bottom:13px;position:relative;overflow:hidden}
+.wcard::after{content:"🌍";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:72px;opacity:.15;pointer-events:none}
+.wname{font-size:22px;font-weight:800;letter-spacing:-.4px}
+.wdesc{font-size:13px;opacity:.8;margin-top:4px}
+.pbar{height:7px;background:var(--bg3);border-radius:4px;overflow:hidden;margin:5px 0}
+.pfill{height:100%;border-radius:4px;background:var(--accent);transition:width .6s}
+.addbox{background:var(--bg);border-radius:var(--rsm);padding:16px;margin-bottom:12px;border:2px dashed var(--bg3);animation:sIn .2s}
+@keyframes sIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.htip{background:var(--amber-soft);border-radius:var(--rsm);padding:11px 14px;font-size:13px;color:#6A4A08;display:flex;gap:7px;align-items:flex-start;margin-bottom:12px;border-left:3px solid #C8A020;line-height:1.55}
+.lfrow{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 13px}
+.lfbtn{padding:6px 12px;border-radius:20px;border:2px solid var(--bg3);background:#fff;font-size:12px;font-weight:600;cursor:pointer;transition:all .18s;font-family:inherit;color:var(--text2)}
+.lfbtn:hover,.lfbtn.active{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.empty{text-align:center;padding:36px 18px;color:var(--text3)}
+.empty-ico{font-size:36px;margin-bottom:8px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:#0D2D3A;color:#fff;padding:11px 20px;border-radius:var(--rsm);font-size:14px;font-weight:600;z-index:9999;transition:transform .28s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;box-shadow:var(--shlg);pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* TEXT ITEMS */
+.titem{background:#fff;border-radius:var(--rsm);padding:14px;border:1px solid var(--bg3);margin-bottom:9px;transition:all .18s}
+.titem:hover{box-shadow:var(--sh)}
+.titem-head{display:flex;align-items:flex-start;gap:9px;margin-bottom:6px}
+.titem-title{font-size:15px;font-weight:700;flex:1}
+.titem-preview{font-size:13px;color:var(--text2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.titem-acts{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}
+.ltag{display:inline-flex;align-items:center;gap:2px;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;background:var(--accent-soft);color:var(--accent)}
+
+/* WORD GRID */
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:7px;margin-top:10px}
+.wi{background:#fff;border-radius:var(--rsm);padding:12px;border:1px solid var(--bg3);cursor:pointer;transition:all .18s;text-align:center}
+.wi:hover{box-shadow:var(--sh);border-color:var(--accent)}
+.wi.known{background:var(--green-soft);border-color:var(--green)}
+.wi.learning{background:var(--amber-soft);border-color:#C8A020}
+.wi.hard{background:var(--red-soft);border-color:var(--red)}
+.wi.new-w{background:#fff}
+.wi-word{font-size:15px;font-weight:700;margin-bottom:2px}
+.wi-trans{font-size:12px;color:var(--text2);margin-bottom:4px}
+.wi-status{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.wi.known   .wi-status{color:var(--green)}
+.wi.learning .wi-status{color:var(--amber)}
+.wi.hard    .wi-status{color:var(--red)}
+.wi.new-w   .wi-status{color:var(--text3)}
+
+/* FLASHCARD */
+.fc-scene{perspective:1000px;margin:0 auto 16px;max-width:360px}
+.fc{width:100%;height:200px;position:relative;transform-style:preserve-3d;transition:transform .4s cubic-bezier(.4,0,.2,1);cursor:pointer}
+.fc.flip{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;box-shadow:var(--shlg)}
+.fc-f{background:linear-gradient(135deg,var(--accent),var(--accent-dk));color:#fff}
+.fc-b{background:#fff;transform:rotateY(180deg);border:2px solid var(--accent)}
+.fc-lbl{font-size:11px;font-weight:700;letter-spacing:.5px;opacity:.65;margin-bottom:8px;text-transform:uppercase}
+.fc-word{font-size:28px;font-weight:800;text-align:center;line-height:1.2;letter-spacing:-.5px}
+.fc-ctx{font-size:13px;opacity:.7;margin-top:7px;text-align:center;line-height:1.4}
+.fc-tap{font-size:12px;opacity:.5;margin-top:7px}
+.fc-trans{font-size:24px;font-weight:700;color:var(--accent);text-align:center}
+.fc-hint{font-size:13px;color:var(--text3);margin-top:6px;text-align:center}
+.rrow{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:0}
+.rbtn{flex:1;min-width:80px;max-width:120px;padding:13px 8px;border-radius:var(--rsm);border:none;cursor:pointer;font-size:13px;font-weight:700;transition:all .18s;font-family:inherit;line-height:1.3;text-align:center}
+.rb-hard{background:var(--red-soft);color:var(--red)}
+.rb-hard:hover{background:var(--red);color:#fff}
+.rb-ok{background:var(--amber-soft);color:var(--amber)}
+.rb-ok:hover{background:#C8A020;color:#fff}
+.rb-easy{background:var(--green-soft);color:var(--green)}
+.rb-easy:hover{background:var(--green);color:#fff}
+.fc-progress{text-align:center;font-size:13px;color:var(--text3);margin-bottom:12px}
+
+/* STREAK */
+.streak-box{display:flex;align-items:center;gap:10px;background:var(--amber-soft);border-radius:var(--rsm);padding:12px 15px;margin-bottom:12px;border-left:3px solid #C8A020}
+.streak-num{font-size:28px;font-weight:800;color:var(--amber);line-height:1}
+.streak-lbl{font-size:14px;color:#6A4A08;font-weight:600}
+
+/* MODAL */
+.ov{position:fixed;inset:0;background:rgba(13,45,58,.5);z-index:500;display:flex;align-items:center;justify-content:center;padding:16px;animation:fadeI .18s}
+@keyframes fadeI{from{opacity:0}to{opacity:1}}
+.modal{background:#fff;border-radius:var(--r);padding:20px;max-width:400px;width:100%;box-shadow:var(--shlg)}
+.modal-title{font-size:17px;font-weight:800;margin-bottom:13px;color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<nav class="nav">
+  <div class="logo">🌍 LangMirror</div>
+  <div class="tabs">
+    <button class="tab active" onclick="go('home')"     id="tab-home">    <span>🏠</span><span class="tab-text"> Inicio</span></button>
+    <button class="tab"        onclick="go('texts')"    id="tab-texts">   <span>📄</span><span class="tab-text"> Textos</span></button>
+    <button class="tab"        onclick="go('vocab')"    id="tab-vocab">   <span>📚</span><span class="tab-text"> Vocabulario</span></button>
+    <button class="tab"        onclick="go('review')"   id="tab-review">  <span>🎴</span><span class="tab-text"> Repasar</span></button>
+    <button class="tab"        onclick="go('progress')" id="tab-progress"><span>📊</span><span class="tab-text"> Progreso</span></button>
+    <button class="tab"        onclick="go('decks')"    id="tab-decks">   <span>🗃</span><span class="tab-text"> Mazos</span></button>
+  </div>
+</nav>
+
+<!-- ══ HOME ══ -->
+<div class="panel active" id="panel-home">
+  <div class="wcard">
+    <div class="wname">LanguageMirror</div>
+    <div class="wdesc">Aprende inglés con textos que a ti te interesan. A tu ritmo.</div>
+  </div>
+  <div id="home-streak"></div>
+  <div class="sgrid">
+    <div class="scard" onclick="go('texts')">  <div class="sico">📄</div><div class="snum" id="s-texts">0</div><div class="slbl">Textos</div></div>
+    <div class="scard" onclick="go('vocab')">  <div class="sico">📚</div><div class="snum" id="s-words">0</div><div class="slbl">Palabras</div></div>
+    <div class="scard" onclick="go('review')"> <div class="sico">🎴</div><div class="snum" id="s-due">0</div>  <div class="slbl">Repasar hoy</div></div>
+    <div class="scard" onclick="go('vocab');vf('known',document.getElementById('vf-known'))"><div class="sico">✅</div><div class="snum" id="s-known">0</div><div class="slbl">Aprendidas</div></div>
+  </div>
+  <div class="card">
+    <div class="ctitle" style="margin-bottom:10px">💡 ¿Qué quieres hacer?</div>
+    <div style="display:grid;gap:7px">
+      <button class="btn btn-s" style="width:100%;justify-content:flex-start;padding:14px 15px" onclick="go('texts');openAddText()">📄  Añadir un texto en inglés para estudiar</button>
+      <button class="btn btn-s" style="width:100%;justify-content:flex-start;padding:14px 15px" onclick="go('review')">🎴  Repasar mis tarjetas de hoy</button>
+      <button class="btn btn-s" style="width:100%;justify-content:flex-start;padding:14px 15px" onclick="go('vocab');openAddWord()">➕  Añadir una palabra manualmente</button>
+      <button class="btn btn-s" style="width:100%;justify-content:flex-start;padding:14px 15px" onclick="go('progress')">📊  Ver mi progreso</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ctitle" style="margin-bottom:10px">🕐 Últimas palabras añadidas</div>
+    <div id="home-recent"></div>
+  </div>
+</div>
+
+<!-- ══ TEXTS ══ -->
+<div class="panel" id="panel-texts">
+  <div class="sh">
+    <div><div class="stitle">📄 Mis textos</div><div class="ssub">Artículos, canciones, emails en inglés</div></div>
+    <button class="btn btn-p btn-sm" onclick="openAddText()" id="add-text-btn">➕ Añadir</button>
+  </div>
+  <div class="htip">
+    <span style="font-size:16px;flex-shrink:0">💡</span>
+    <div>Pega cualquier texto en inglés — una noticia, la letra de una canción, un email, un párrafo de un libro. La app extrae automáticamente las palabras más importantes y las convierte en tarjetas de memoria.</div>
+  </div>
+  <div class="addbox" id="addtext-box" style="display:none">
+    <div class="ctitle" style="margin-bottom:12px" id="addtext-title">Añadir nuevo texto</div>
+    <div class="frow">
+      <div class="ffield">
+        <label class="flabel">Título del texto</label>
+        <input class="finput" type="text" id="t-title" placeholder="ej: Artículo sobre deportes">
+      </div>
+      <div class="ffield">
+        <label class="flabel">Nivel aproximado</label>
+        <select class="fselect" id="t-level">
+          <option value="beginner">🟢 Principiante</option>
+          <option value="intermediate" selected>🟡 Intermedio</option>
+          <option value="advanced">🔴 Avanzado</option>
+        </select>
+      </div>
+    </div>
+    <div class="ffield" style="margin-bottom:10px">
+      <label class="flabel">Pega aquí el texto en inglés</label>
+      <textarea class="ftarea" id="t-body" placeholder="Paste the English text here...&#10;&#10;Puede ser una noticia, una canción, un email, un párrafo de libro… cuanto más te interese el tema, más fácil lo aprenderás."></textarea>
+    </div>
+    <input type="hidden" id="t-editid">
+    <div style="display:flex;gap:7px;justify-content:flex-end;flex-wrap:wrap">
+      <button class="btn btn-s btn-sm" onclick="closeAddText()">Cancelar</button>
+      <button class="btn btn-p btn-sm" onclick="saveText()">💾 Guardar y extraer palabras</button>
+    </div>
+  </div>
+  <div id="text-list"></div>
+  <div class="empty" id="text-empty" style="display:none">
+    <div class="empty-ico">📄</div>
+    <div>Aún no has añadido ningún texto.<br><span style="font-size:13px">Pulsa «➕ Añadir» para empezar.</span></div>
+  </div>
+</div>
+
+<!-- ══ VOCAB ══ -->
+<div class="panel" id="panel-vocab">
+  <div class="sh">
+    <div><div class="stitle">📚 Vocabulario</div><div class="ssub">Todas tus palabras en inglés</div></div>
+    <button class="btn btn-p btn-sm" onclick="openAddWord()">➕ Añadir</button>
+  </div>
+  <div class="addbox" id="addword-box" style="display:none">
+    <div class="ctitle" style="margin-bottom:12px" id="addword-title">Añadir palabra</div>
+    <div class="frow">
+      <div class="ffield">
+        <label class="flabel">Palabra en inglés</label>
+        <input class="finput" type="text" id="w-word" placeholder="ej: serendipity">
+      </div>
+      <div class="ffield">
+        <label class="flabel">Traducción al español</label>
+        <input class="finput" type="text" id="w-trans" placeholder="ej: hallazgo afortunado">
+      </div>
+    </div>
+    <div class="ffield" style="margin-bottom:10px">
+      <label class="flabel">Ejemplo de uso (opcional)</label>
+      <input class="finput" type="text" id="w-ctx" placeholder="ej: It was a moment of pure serendipity">
+    </div>
+    <input type="hidden" id="w-editid">
+    <div style="display:flex;gap:7px;justify-content:flex-end;flex-wrap:wrap">
+      <button class="btn btn-s btn-sm" onclick="closeAddWord()">Cancelar</button>
+      <button class="btn btn-p btn-sm" onclick="saveWord()">💾 Guardar</button>
+    </div>
+  </div>
+  <input class="finput" type="text" id="vsearch" placeholder="🔍  Buscar palabra en inglés…" oninput="renderVocab()" style="margin-bottom:9px">
+  <div class="lfrow">
+    <button class="lfbtn active" id="vf-all"      onclick="vf('all',this)">Todas</button>
+    <button class="lfbtn"        id="vf-new"       onclick="vf('new',this)">🆕 Nuevas</button>
+    <button class="lfbtn"        id="vf-learning"  onclick="vf('learning',this)">📖 Aprendiendo</button>
+    <button class="lfbtn"        id="vf-known"     onclick="vf('known',this)">✅ Aprendidas</button>
+    <button class="lfbtn"        id="vf-hard"      onclick="vf('hard',this)">🔴 Difíciles</button>
+  </div>
+  <div class="wgrid" id="vocab-grid"></div>
+  <div class="empty" id="vocab-empty" style="display:none">
+    <div class="empty-ico">📚</div>
+    <div>Aún no tienes palabras.<br><span style="font-size:13px">Añade un texto o una palabra manualmente.</span></div>
+  </div>
+</div>
+
+<!-- ══ REVIEW ══ -->
+<div class="panel" id="panel-review">
+  <div class="sh"><div><div class="stitle">🎴 Repasar</div><div class="ssub">Tarjetas de memoria</div></div></div>
+  <div id="review-content"></div>
+</div>
+
+<!-- ══ PROGRESS ══ -->
+<div class="panel" id="panel-progress">
+  <div class="sh"><div><div class="stitle">📊 Mi progreso</div><div class="ssub">Cómo vas avanzando</div></div></div>
+  <div id="progress-streak"></div>
+  <div class="sgrid">
+    <div class="scard"><div class="sico">📚</div><div class="snum" id="p-total">0</div>  <div class="slbl">Palabras totales</div></div>
+    <div class="scard"><div class="sico">✅</div><div class="snum" id="p-known">0</div>  <div class="slbl">Aprendidas</div></div>
+    <div class="scard"><div class="sico">📖</div><div class="snum" id="p-learning">0</div><div class="slbl">Aprendiendo</div></div>
+    <div class="scard"><div class="sico">🔴</div><div class="snum" id="p-hard">0</div>   <div class="slbl">Difíciles</div></div>
+  </div>
+  <div class="card">
+    <div class="ctitle" style="margin-bottom:13px">📈 Distribución de tu vocabulario</div>
+    <div style="display:grid;gap:11px">
+      <div><div style="display:flex;justify-content:space-between;margin-bottom:3px;font-size:14px;font-weight:600"><span>✅ Aprendidas</span><span id="pct-k" style="color:var(--green)">0%</span></div><div class="pbar"><div class="pfill" id="bar-k" style="width:0%;background:var(--green)"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;margin-bottom:3px;font-size:14px;font-weight:600"><span>📖 Aprendiendo</span><span id="pct-l" style="color:var(--amber)">0%</span></div><div class="pbar"><div class="pfill" id="bar-l" style="width:0%;background:var(--amber)"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;margin-bottom:3px;font-size:14px;font-weight:600"><span>🔴 Difíciles</span><span id="pct-h" style="color:var(--red)">0%</span></div><div class="pbar"><div class="pfill" id="bar-h" style="width:0%;background:var(--red)"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;margin-bottom:3px;font-size:14px;font-weight:600"><span>🆕 Nuevas</span><span id="pct-n" style="color:var(--accent)">0%</span></div><div class="pbar"><div class="pfill" id="bar-n" style="width:0%"></div></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ctitle" style="margin-bottom:8px">💾 Copia de seguridad</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:12px">Guarda o restaura todos tus datos de LanguageMirror.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-s btn-sm" style="border:1.5px solid var(--green);color:var(--green)" onclick="exportBackup()">📤 Descargar copia</button>
+      <label class="btn btn-s btn-sm" style="border:1.5px solid var(--accent);color:var(--accent);cursor:pointer">📥 Restaurar<input type="file" accept=".json" style="display:none" onchange="importBackup(this)"></label>
+    </div>
+  </div>
+</div>
+
+
+<div class="panel" id="panel-decks">
+  <div class="sh">
+    <div><div class="stitle">🗃 Mazos</div><div class="ssub">Tus propias tarjetas de estudio</div></div>
+    <button class="btn btn-p btn-sm" onclick="showDeckForm()">+ Nuevo mazo</button>
+  </div>
+  <div id="deck-form" style="display:none" class="addbox">
+    <div class="ffield" style="margin-bottom:9px">
+      <label class="flabel">Nombre del mazo</label>
+      <input class="finput" id="deck-name-inp" placeholder="Ej: Phrasal Verbs, Gramática...">
+    </div>
+    <div style="display:flex;gap:7px">
+      <button class="btn btn-p btn-sm" onclick="saveDeck()">Crear</button>
+      <button class="btn btn-s btn-sm" onclick="document.getElementById('deck-form').style.display='none'">Cancelar</button>
+    </div>
+  </div>
+  <div id="decks-list"></div>
+  <div id="card-form" style="display:none" class="addbox">
+    <div style="font-size:14px;font-weight:700;margin-bottom:10px;color:var(--accent)" id="card-form-title">Nueva tarjeta</div>
+    <div class="ffield" style="margin-bottom:9px">
+      <label class="flabel">Frente (inglés / pregunta)</label>
+      <input class="finput" id="card-front-inp" placeholder="Ej: to automate">
+    </div>
+    <div class="ffield" style="margin-bottom:9px">
+      <label class="flabel">Reverso (español / respuesta)</label>
+      <input class="finput" id="card-back-inp" placeholder="Ej: automatizar">
+    </div>
+    <div class="ffield" style="margin-bottom:9px">
+      <label class="flabel">Ejemplo (opcional)</label>
+      <input class="finput" id="card-example-inp" placeholder="We can automate this task.">
+    </div>
+    <div style="display:flex;gap:7px">
+      <button class="btn btn-p btn-sm" onclick="saveCard()">Guardar</button>
+      <button class="btn btn-s btn-sm" onclick="document.getElementById('card-form').style.display='none'">Cancelar</button>
+    </div>
+  </div>
+  <div id="deck-review-area"></div>
+</div>
+
+<!-- WORD MODAL -->
+<div class="ov" id="word-modal" style="display:none" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-title" id="modal-word">—</div>
+    <div class="ffield" style="margin-bottom:10px">
+      <label class="flabel">Traducción al español</label>
+      <input class="finput" type="text" id="modal-trans" placeholder="Escribe la traducción">
+    </div>
+    <div class="ffield" style="margin-bottom:13px">
+      <label class="flabel">Ejemplo de uso (opcional)</label>
+      <input class="finput" type="text" id="modal-ctx" placeholder="Frase con esta palabra en inglés">
+    </div>
+    <input type="hidden" id="modal-wid">
+    <div style="display:flex;gap:7px;justify-content:flex-end;flex-wrap:wrap">
+      <button class="btn btn-s btn-sm" onclick="closeModal()">Cancelar</button>
+      <button class="btn-del" onclick="deleteFromModal()">🗑 Borrar</button>
+      <button class="btn btn-p btn-sm" onclick="saveModal()">💾 Guardar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══ STOP WORDS (English) ══
+var SW = new Set(['the','a','an','and','or','but','in','on','at','to','for','of','with','is','are','was','were','be','been','have','has','had','do','does','did','will','would','could','should','may','might','shall','that','this','these','those','i','you','he','she','it','we','they','my','your','his','her','its','our','their','what','which','who','how','when','where','why','if','as','by','from','not','no','so','up','out','about','into','than','then','there','here','can','all','just','also','more','one','two','three','said','after','before','very','much','many','some','any','each','both','few','most','other','such','only','same','too','been','get','got','let','put','see','say','know','think','come','go','take','make','give','use','find','tell','ask','seem','feel','try','leave','call','keep','hold','turn','start','show','play','run','move','live','believe','hold','bring','happen','write','provide','sit','stand','lose','pay','meet','include','continue','set','learn','change','lead','understand','watch','follow','stop','create','speak','read','spend','grow','open','walk','win','offer','remember','love','consider','appear','buy','wait','serve','die','send','expect','build','stay','fall','cut','reach','kill','remain','suggest','raise','pass','sell','require','report','decide','pull','mean','draw','develop','allow','determine','break','lay','contain','explain','produce','eat','cover','catch','receive','face','achieve','add','begin','complete','reduce','spend','choose','cause','press','drive','bring','bring','help','need','want','like','know','look','come','take','time','year','people','way','day','man','woman','child','world','life','hand','part','place','case','week','company','system','program','question','government','number','night','point','home','water','room','mother','area','money','story','fact','month','lot','right','study','book','eye','job','word','business','issue','side','kind','head','house','service','friend','father','power','hour','game','line','end','among','while','without','during','several','where','through','along','following','across','behind','beyond','plus','except','up','down','around','another','much']);
+
+// ══ DATA ══
+function load(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+
+var TEXTS  = load('lm_texts', []);
+var WORDS  = load('lm_words', []);
+var STREAK = load('lm_streak',{count:0,lastDate:''});
+
+function saveT(){ save('lm_texts',TEXTS); }
+function saveW(){ save('lm_words',WORDS); }
+function saveSt(){ save('lm_streak',STREAK); }
+
+// ══ STATUS ══
+var STATUS_META = {
+  'new':      {lbl:'Nueva',       cls:'new-w'},
+  'learning': {lbl:'Aprendiendo', cls:'learning'},
+  'known':    {lbl:'Aprendida ✅', cls:'known'},
+  'hard':     {lbl:'Difícil 🔴',  cls:'hard'}
+};
+
+// ══ STREAK ══
+function checkStreak(){
+  var today = new Date().toDateString();
+  if(STREAK.lastDate === today) return;
+  var yesterday = new Date(Date.now()-86400000).toDateString();
+  if(STREAK.lastDate === yesterday){ STREAK.count++; }
+  else if(STREAK.lastDate !== today){ STREAK.count = 1; }
+  STREAK.lastDate = today;
+  saveSt();
+}
+function streakHTML(){
+  if(!STREAK.count) return '';
+  return '<div class="streak-box"><div class="streak-num">'+STREAK.count+'</div>'+
+    '<div><div class="streak-lbl">🔥 Días seguidos practicando</div>'+
+    '<div style="font-size:12px;color:#8A6010;margin-top:2px">¡Sigue así! La constancia es la clave.</div></div></div>';
+}
+
+// ══ NAV ══
+var vocFilt = 'all';
+function go(p){
+  document.querySelectorAll('.panel').forEach(function(x){ x.classList.remove('active'); });
+  document.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('active'); });
+  document.getElementById('panel-'+p).classList.add('active');
+  document.getElementById('tab-'+p).classList.add('active');
+  if(p==='home')     homeRefresh();
+  if(p==='texts')    renderTexts();
+  if(p==='vocab')    renderVocab();
+  if(p==='review')   renderReview();
+  if(p==='progress') renderProgress();
+  if(p==='decks')    renderDecks();
+}
+
+// ══ EXTRACT WORDS ══
+function extractWords(txt){
+  var clean = txt.toLowerCase().replace(/[^a-z\s'-]/g,'');
+  var tokens = clean.split(/\s+/);
+  var freq = {};
+  tokens.forEach(function(w){
+    w = w.replace(/^['-]+|['-]+$/g,'');
+    if(w.length < 4) return;
+    if(SW.has(w)) return;
+    freq[w] = (freq[w]||0)+1;
+  });
+  return Object.keys(freq).sort(function(a,b){ return freq[b]-freq[a]; }).slice(0,35);
+}
+
+// ══ TEXTS ══
+function openAddText(){
+  document.getElementById('t-title').value='';
+  document.getElementById('t-body').value='';
+  document.getElementById('t-level').value='intermediate';
+  document.getElementById('t-editid').value='';
+  document.getElementById('addtext-title').textContent='Añadir nuevo texto';
+  var b=document.getElementById('addtext-box');
+  b.style.display='block';
+  document.getElementById('add-text-btn').textContent='✕ Cerrar';
+  b.scrollIntoView({behavior:'smooth',block:'nearest'});
+  setTimeout(function(){ document.getElementById('t-title').focus(); },60);
+}
+function closeAddText(){
+  document.getElementById('addtext-box').style.display='none';
+  document.getElementById('add-text-btn').textContent='➕ Añadir';
+}
+function saveText(){
+  var title = document.getElementById('t-title').value.trim();
+  var body  = document.getElementById('t-body').value.trim();
+  var level = document.getElementById('t-level').value;
+  var eid   = document.getElementById('t-editid').value;
+  if(!title){ toast('⚠️ Escribe un título'); document.getElementById('t-title').focus(); return; }
+  if(body.length < 20){ toast('⚠️ El texto es demasiado corto'); document.getElementById('t-body').focus(); return; }
+
+  var newWords = extractWords(body);
+  var added = 0;
+
+  if(eid){
+    var t = TEXTS.find(function(x){ return x.id===parseInt(eid); });
+    if(t){ t.title=title; t.body=body; t.level=level; }
+  } else {
+    TEXTS.unshift({id:Date.now(), title:title, body:body, level:level, date:new Date().toISOString()});
+    // Add new words not already in vocab
+    newWords.forEach(function(w){
+      var exists = WORDS.find(function(x){ return x.word.toLowerCase()===w.toLowerCase(); });
+      if(!exists){
+        WORDS.push({id:Date.now()+Math.random(), word:w, trans:'', ctx:'', status:'new', reviews:0, nextReview:new Date().toISOString(), fromText:title});
+        added++;
+      }
+    });
+    toast('✅ Texto guardado — '+added+' palabras nuevas extraídas');
+  }
+  saveT(); saveW();
+  closeAddText(); renderTexts(); homeRefresh();
+}
+function deleteText(id){
+  if(!confirm('¿Borrar este texto?')) return;
+  TEXTS = TEXTS.filter(function(t){ return t.id!==id; });
+  saveT(); renderTexts(); homeRefresh();
+  toast('🗑 Texto eliminado');
+}
+function editText(id){
+  var t = TEXTS.find(function(x){ return x.id===id; });
+  if(!t) return;
+  document.getElementById('t-title').value = t.title;
+  document.getElementById('t-body').value  = t.body;
+  document.getElementById('t-level').value = t.level;
+  document.getElementById('t-editid').value= t.id;
+  document.getElementById('addtext-title').textContent='✏️ Editar texto';
+  var b=document.getElementById('addtext-box');
+  b.style.display='block';
+  document.getElementById('add-text-btn').textContent='✕ Cerrar';
+  b.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function renderTexts(){
+  var list  = document.getElementById('text-list');
+  var empty = document.getElementById('text-empty');
+  if(!TEXTS.length){ list.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  var lvlIco = {beginner:'🟢',intermediate:'🟡',advanced:'🔴'};
+  var lvlLbl = {beginner:'Principiante',intermediate:'Intermedio',advanced:'Avanzado'};
+  list.innerHTML = TEXTS.map(function(t){
+    var words = WORDS.filter(function(w){ return w.fromText===t.title; }).length;
+    return '<div class="titem">'+
+      '<div class="titem-head">'+
+        '<div style="flex:1">'+
+          '<div class="titem-title">'+esc(t.title)+'</div>'+
+          '<div style="font-size:12px;color:var(--text3);margin-top:2px">'+
+            (lvlIco[t.level]||'')+'  '+(lvlLbl[t.level]||'')+'  ·  '+words+' palabras  ·  '+fmtDate(t.date)+
+          '</div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="titem-preview">'+esc(t.body.slice(0,120))+'…</div>'+
+      '<div class="titem-acts">'+
+        '<button class="btn btn-s btn-sm" onclick="editText('+t.id+')">✏️ Editar</button>'+
+        '<button class="btn btn-s btn-sm" onclick="go(\'vocab\')">📚 Ver palabras</button>'+
+        '<button class="btn-del" onclick="deleteText('+t.id+')">🗑 Borrar</button>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+}
+
+// ══ VOCAB ══
+function openAddWord(){
+  document.getElementById('w-word').value='';
+  document.getElementById('w-trans').value='';
+  document.getElementById('w-ctx').value='';
+  document.getElementById('w-editid').value='';
+  document.getElementById('addword-title').textContent='Añadir palabra';
+  var b=document.getElementById('addword-box');
+  b.style.display='block';
+  b.scrollIntoView({behavior:'smooth',block:'nearest'});
+  setTimeout(function(){ document.getElementById('w-word').focus(); },60);
+}
+function closeAddWord(){
+  document.getElementById('addword-box').style.display='none';
+}
+function saveWord(){
+  var word  = document.getElementById('w-word').value.trim();
+  var trans = document.getElementById('w-trans').value.trim();
+  var ctx   = document.getElementById('w-ctx').value.trim();
+  var eid   = document.getElementById('w-editid').value;
+  if(!word){ toast('⚠️ Escribe la palabra en inglés'); document.getElementById('w-word').focus(); return; }
+  if(eid){
+    var w = WORDS.find(function(x){ return x.id===parseFloat(eid); });
+    if(w){ w.word=word; w.trans=trans; w.ctx=ctx; }
+    toast('✅ Palabra actualizada');
+  } else {
+    WORDS.push({id:Date.now()+Math.random(),word:word,trans:trans,ctx:ctx,status:'new',reviews:0,nextReview:new Date().toISOString(),fromText:''});
+    toast('✅ Palabra añadida');
+  }
+  saveW(); closeAddWord(); renderVocab(); homeRefresh();
+}
+function vf(f,btn){
+  vocFilt=f;
+  document.querySelectorAll('.lfbtn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  renderVocab();
+}
+function renderVocab(){
+  var q     = (document.getElementById('vsearch').value||'').toLowerCase().trim();
+  var grid  = document.getElementById('vocab-grid');
+  var empty = document.getElementById('vocab-empty');
+  var items = WORDS.filter(function(w){
+    var mf = vocFilt==='all' || w.status===vocFilt;
+    var mq = !q || w.word.toLowerCase().indexOf(q)>=0 || (w.trans||'').toLowerCase().indexOf(q)>=0;
+    return mf && mq;
+  });
+  if(!WORDS.length){ grid.innerHTML=''; empty.style.display='block'; return; }
+  if(!items.length){ grid.innerHTML='<div class="empty" style="padding:24px"><div style="font-size:28px;margin-bottom:7px">🔍</div><div>No hay palabras con ese filtro.</div></div>'; empty.style.display='none'; return; }
+  empty.style.display='none';
+  grid.innerHTML = items.map(function(w){
+    var sm = STATUS_META[w.status]||STATUS_META['new'];
+    return '<div class="wi '+sm.cls+'" onclick="openModal(\''+w.id+'\')" title="Toca para editar">'+
+      '<div class="wi-word">'+esc(w.word)+'</div>'+
+      '<div class="wi-trans">'+(w.trans?esc(w.trans):'<span style="color:var(--text3);font-style:italic">sin traducción</span>')+'</div>'+
+      '<div class="wi-status">'+sm.lbl+'</div>'+
+    '</div>';
+  }).join('');
+}
+
+// ══ MODAL ══
+function openModal(id){
+  var w = WORDS.find(function(x){ return String(x.id)===String(id); });
+  if(!w) return;
+  document.getElementById('modal-word').textContent = w.word;
+  document.getElementById('modal-trans').value = w.trans||'';
+  document.getElementById('modal-ctx').value   = w.ctx||'';
+  document.getElementById('modal-wid').value   = w.id;
+  document.getElementById('word-modal').style.display='flex';
+}
+function closeModal(){ document.getElementById('word-modal').style.display='none'; }
+function saveModal(){
+  var id    = document.getElementById('modal-wid').value;
+  var trans = document.getElementById('modal-trans').value.trim();
+  var ctx   = document.getElementById('modal-ctx').value.trim();
+  var w = WORDS.find(function(x){ return String(x.id)===String(id); });
+  if(w){ w.trans=trans; w.ctx=ctx; }
+  saveW(); closeModal(); renderVocab();
+  toast('✅ Guardado');
+}
+function deleteFromModal(){
+  var id = document.getElementById('modal-wid').value;
+  if(!confirm('¿Borrar esta palabra?')) return;
+  WORDS = WORDS.filter(function(x){ return String(x.id)!==String(id); });
+  saveW(); closeModal(); renderVocab(); homeRefresh();
+  toast('🗑 Palabra eliminada');
+}
+
+// ══ REVIEW (Spaced Repetition) ══
+var reviewQueue = [];
+var reviewIdx   = 0;
+var reviewFlipped = false;
+
+function getDueWords(){
+  var now = new Date();
+  return WORDS.filter(function(w){
+    if(w.status==='known' && w.reviews > 5) return false; // skip well-known
+    return new Date(w.nextReview||0) <= now;
+  }).slice(0,20);
+}
+function renderReview(){
+  var cont = document.getElementById('review-content');
+  reviewQueue = getDueWords();
+  if(!WORDS.length){
+    cont.innerHTML='<div class="empty"><div class="empty-ico">📚</div><div>Aún no tienes palabras.<br><span style="font-size:13px">Añade un texto primero.</span></div></div>';
+    return;
+  }
+  if(!reviewQueue.length){
+    cont.innerHTML='<div class="empty"><div class="empty-ico">🎉</div><div style="font-size:18px;font-weight:700;color:var(--green);margin-bottom:8px">¡Al día!</div><div>No hay tarjetas pendientes ahora.<br><span style="font-size:13px">Vuelve mañana para seguir practicando.</span></div></div>'+
+      '<div style="display:flex;justify-content:center;margin-top:16px"><button class="btn btn-s" onclick="reviewAll()">Repasar todas igualmente</button></div>';
+    return;
+  }
+  reviewIdx=0; reviewFlipped=false;
+  renderCard(cont);
+}
+function reviewAll(){
+  reviewQueue = WORDS.slice(0,20);
+  reviewIdx=0; reviewFlipped=false;
+  renderCard(document.getElementById('review-content'));
+}
+function renderCard(cont){
+  if(reviewIdx >= reviewQueue.length){
+    checkStreak();
+    cont.innerHTML='<div class="empty"><div class="empty-ico">🎉</div><div style="font-size:18px;font-weight:700;color:var(--green);margin-bottom:8px">¡Sesión completada!</div><div>Has repasado '+reviewQueue.length+' palabras.<br><span style="font-size:13px">Sigue así, ¡lo estás haciendo genial!</span></div></div>'+
+      '<div style="display:flex;justify-content:center;margin-top:16px"><button class="btn btn-p" onclick="renderReview()">Repasar de nuevo</button></div>';
+    homeRefresh();
+    return;
+  }
+  var w = reviewQueue[reviewIdx];
+  var total = reviewQueue.length;
+  var pct = Math.round((reviewIdx/total)*100);
+  reviewFlipped = false;
+  cont.innerHTML=
+    '<div class="fc-progress">Tarjeta '+(reviewIdx+1)+' de '+total+'</div>'+
+    '<div class="pbar" style="margin-bottom:16px"><div class="pfill" style="width:'+pct+'%"></div></div>'+
+    '<div class="fc-scene">'+
+      '<div class="fc" id="fc-card" onclick="flipCard()">'+
+        '<div class="fc-f">'+
+          '<div class="fc-lbl">Inglés — ¿sabes qué significa?</div>'+
+          '<div class="fc-word">'+esc(w.word)+'</div>'+
+          (w.ctx?'<div class="fc-ctx">"'+esc(w.ctx)+'"</div>':'')+''+
+          '<div class="fc-tap">Toca para ver la traducción</div>'+
+        '</div>'+
+        '<div class="fc-b">'+
+          '<div class="fc-lbl">Traducción al español</div>'+
+          '<div class="fc-trans">'+(w.trans||'<span style="color:var(--text3);font-style:italic">sin traducción aún</span>')+'</div>'+
+          (w.ctx?'<div class="fc-hint">"'+esc(w.ctx)+'"</div>':'')+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="rrow" id="rating-row" style="display:none">'+
+      '<button class="rbtn rb-hard" onclick="rate(\'hard\')">😓 Difícil<br><span style="font-size:11px;font-weight:400">Repasar mañana</span></button>'+
+      '<button class="rbtn rb-ok"   onclick="rate(\'ok\')"  >🤔 Regular<br><span style="font-size:11px;font-weight:400">En 3 días</span></button>'+
+      '<button class="rbtn rb-easy" onclick="rate(\'easy\')">😊 Fácil<br><span style="font-size:11px;font-weight:400">En 7 días</span></button>'+
+    '</div>'+
+    '<div style="text-align:center;margin-top:12px"><button class="btn btn-s btn-sm" onclick="openModal(\''+w.id+'\')">✏️ Añadir traducción</button></div>';
+}
+function flipCard(){
+  var card = document.getElementById('fc-card');
+  card.classList.add('flip');
+  reviewFlipped = true;
+  document.getElementById('rating-row').style.display='flex';
+}
+function rate(r){
+  var w = reviewQueue[reviewIdx];
+  var now = new Date();
+  var next;
+  if(r==='hard'){
+    w.status='hard'; next=new Date(now.getTime()+86400000);
+  } else if(r==='ok'){
+    w.status='learning'; next=new Date(now.getTime()+3*86400000);
+  } else {
+    w.reviews=(w.reviews||0)+1;
+    w.status = w.reviews>=4?'known':'learning';
+    next=new Date(now.getTime()+7*86400000);
+  }
+  w.nextReview = next.toISOString();
+  saveW();
+  reviewIdx++;
+  renderCard(document.getElementById('review-content'));
+}
+
+// ══ HOME ══
+function homeRefresh(){
+  statsRefresh();
+  var s = document.getElementById('home-streak');
+  s.innerHTML = streakHTML();
+  var el = document.getElementById('home-recent');
+  var r  = WORDS.slice(0,6);
+  if(!r.length){ el.innerHTML='<div style="color:var(--text3);font-size:14px;padding:10px 0">Aún no tienes palabras. Añade un texto para empezar.</div>'; return; }
+  el.innerHTML='<div class="wgrid">'+r.map(function(w){
+    var sm=STATUS_META[w.status]||STATUS_META['new'];
+    return '<div class="wi '+sm.cls+'" onclick="go(\'vocab\')" style="cursor:pointer">'+
+      '<div class="wi-word">'+esc(w.word)+'</div>'+
+      '<div class="wi-trans">'+(w.trans||'—')+'</div>'+
+      '<div class="wi-status">'+sm.lbl+'</div>'+
+    '</div>';
+  }).join('')+'</div>';
+}
+function statsRefresh(){
+  var total   = WORDS.length;
+  var known   = WORDS.filter(function(w){ return w.status==='known'; }).length;
+  var hard    = WORDS.filter(function(w){ return w.status==='hard'; }).length;
+  var due     = getDueWords().length;
+  document.getElementById('s-texts').textContent = TEXTS.length;
+  document.getElementById('s-words').textContent = total;
+  document.getElementById('s-due').textContent   = due;
+  document.getElementById('s-known').textContent = known;
+}
+
+// ══ PROGRESS ══
+function renderProgress(){
+  document.getElementById('progress-streak').innerHTML = streakHTML();
+  var total   = WORDS.length;
+  var known   = WORDS.filter(function(w){ return w.status==='known'; }).length;
+  var learning= WORDS.filter(function(w){ return w.status==='learning'; }).length;
+  var hard    = WORDS.filter(function(w){ return w.status==='hard'; }).length;
+  var newW    = WORDS.filter(function(w){ return w.status==='new'; }).length;
+  document.getElementById('p-total').textContent   = total;
+  document.getElementById('p-known').textContent   = known;
+  document.getElementById('p-learning').textContent= learning;
+  document.getElementById('p-hard').textContent    = hard;
+  function pct(n){ return total?Math.round(n/total*100):0; }
+  function setBar(id,bid,n){ document.getElementById(id).textContent=pct(n)+'%'; document.getElementById(bid).style.width=pct(n)+'%'; }
+  setBar('pct-k','bar-k',known);
+  setBar('pct-l','bar-l',learning);
+  setBar('pct-h','bar-h',hard);
+  setBar('pct-n','bar-n',newW);
+}
+
+// ══ BACKUP ══
+function exportBackup(){
+  var data={version:1,date:new Date().toISOString(),texts:TEXTS,words:WORDS,streak:STREAK};
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  var d=new Date().toLocaleDateString('es-ES').replace(/\//g,'-');
+  a.href=url; a.download='langmirror-copia-'+d+'.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  toast('✅ Copia descargada');
+}
+function importBackup(input){
+  var file=input.files[0]; if(!file) return;
+  if(!confirm('¿Restaurar copia? Se reemplazarán todos los datos actuales.')){ input.value=''; return; }
+  var r=new FileReader();
+  r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(!d.words){ toast('⚠️ Archivo no válido'); return; }
+      TEXTS=d.texts||[]; WORDS=d.words||[]; STREAK=d.streak||{count:0,lastDate:''};
+      saveT(); saveW(); saveSt();
+      homeRefresh(); renderTexts(); renderVocab(); renderProgress();
+      toast('✅ Copia restaurada');
+    }catch(err){ toast('⚠️ No se pudo leer el archivo'); }
+    input.value='';
+  };
+  r.readAsText(file);
+}
+
+// ══ UTILS ══
+function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(function(){ t.classList.remove('show'); },2600); }
+function esc(s){ if(!s) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmtDate(iso){ var d=new Date(iso),diff=Math.floor((new Date()-d)/1000); if(diff<86400) return 'Hoy'; if(diff<172800) return 'Ayer'; return d.toLocaleDateString('es-ES',{day:'numeric',month:'short'}); }
+
+// ══ INIT ══
+homeRefresh();
+
+// ══ SERVICE WORKER (PWA) ══
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./sw.js').catch(function(err) {
+      console.warn('SW registration failed:', err);
+    });
+  });
+}
+
+// ══ DECKS DATA ══
+var DECKS = (function(){ try { var v=localStorage.getItem('lm_decks'); return v?JSON.parse(v):[]; } catch(e){ return []; } })();
+var DCARDS = (function(){ try { var v=localStorage.getItem('lm_dcards'); return v?JSON.parse(v):[]; } catch(e){ return []; } })();
+function saveDecks(){ try{ localStorage.setItem('lm_decks',JSON.stringify(DECKS)); }catch(e){} }
+function saveDcards(){ try{ localStorage.setItem('lm_dcards',JSON.stringify(DCARDS)); }catch(e){} }
+
+// ══ SM-2 FOR DECKS ══
+function sm2deck(c, q) {
+  if (!c.ef) c.ef = 2.5;
+  if (!c.interval) c.interval = 1;
+  if (!c.reps) c.reps = 0;
+  if (q < 3) { c.reps = 0; c.interval = 1; }
+  else {
+    if (c.reps === 0) c.interval = 1;
+    else if (c.reps === 1) c.interval = 6;
+    else c.interval = Math.round(c.interval * c.ef);
+    c.reps++;
+    c.ef = Math.max(1.3, c.ef + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)));
+  }
+  c.nextReview = new Date(Date.now() + c.interval * 86400000).toISOString();
+}
+
+// ══ ALSO IMPROVE MAIN WORDS SRS ══
+var _origRate = rate;
+function rate(r) {
+  var w = reviewQueue[reviewIdx];
+  var q = r === 'hard' ? 1 : r === 'ok' ? 3 : 5;
+  if (!w.ef) w.ef = 2.5;
+  if (!w.interval) w.interval = 1;
+  if (!w.reps) w.reps = 0;
+  if (q < 3) { w.reps = 0; w.interval = 1; w.status = 'hard'; }
+  else {
+    if (w.reps === 0) w.interval = 1;
+    else if (w.reps === 1) w.interval = 6;
+    else w.interval = Math.round(w.interval * w.ef);
+    w.reps++;
+    w.ef = Math.max(1.3, w.ef + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)));
+    w.status = w.reps >= 4 ? 'known' : 'learning';
+  }
+  w.reviews = (w.reviews || 0) + 1;
+  w.nextReview = new Date(Date.now() + w.interval * 86400000).toISOString();
+  saveW();
+  reviewIdx++;
+  renderCard(document.getElementById('review-content'));
+}
+
+// ══ DECK REVIEW STATE ══
+var deckQueue = [];
+var deckIdx = 0;
+var activeDeckId = null;
+
+// ══ RENDER DECKS ══
+function renderDecks() {
+  var el = document.getElementById('decks-list');
+  if (!DECKS.length) {
+    el.innerHTML = '<div class="empty"><div class="empty-ico">🗃</div><div>Sin mazos aún. Crea tu primer mazo.</div></div>';
+    return;
+  }
+  var html = '';
+  for (var i = 0; i < DECKS.length; i++) {
+    var d = DECKS[i];
+    var cards = DCARDS.filter(function(c) { return c.deckId === d.id; });
+    var due = cards.filter(function(c) { return new Date(c.nextReview || 0) <= new Date(); }).length;
+    html += '<div class="card" style="margin-bottom:12px">';
+    html += '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">';
+    html += '<div style="font-size:16px;font-weight:700">' + esc(d.name) + '</div>';
+    html += '<div style="display:flex;gap:6px;align-items:center">';
+    if (due > 0) html += '<span style="background:var(--accent);color:#fff;border-radius:20px;padding:2px 8px;font-size:11px;font-weight:700">' + due + ' hoy</span>';
+    html += '<span style="font-size:12px;color:var(--text3)">' + cards.length + ' tarjetas</span>';
+    html += '</div></div>';
+    html += '<div style="display:flex;gap:6px;flex-wrap:wrap">';
+    html += '<button class="btn btn-p btn-sm" ' + (cards.length === 0 ? 'disabled style="opacity:.5"' : '') + ' data-did="' + d.id + '" onclick="startDeckReview(this.getAttribute(\'data-did\'))">🎴 Repasar</button>';
+    html += '<button class="btn btn-s btn-sm" data-did="' + d.id + '" onclick="openCardForm(this.getAttribute(\'data-did\'))">+ Tarjeta</button>';
+    html += '<button class="btn btn-s btn-sm" data-did="' + d.id + '" onclick="toggleDeckCards(this.getAttribute(\'data-did\'))">Ver tarjetas</button>';
+    html += '<button class="btn-del" style="font-size:12px;padding:5px 9px" data-did="' + d.id + '" onclick="deleteDeck(this.getAttribute(\'data-did\'))">🗑</button>';
+    html += '</div>';
+    // Cards list (hidden by default)
+    html += '<div id="dcards-' + d.id + '" style="display:none;margin-top:12px">';
+    if (cards.length === 0) {
+      html += '<div style="color:var(--text3);font-size:13px">Sin tarjetas aún.</div>';
+    } else {
+      for (var j = 0; j < cards.length; j++) {
+        var c = cards[j];
+        html += '<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--bg2);border-radius:var(--rsm);margin-bottom:5px">';
+        html += '<div style="flex:1"><div style="font-size:13px;font-weight:600">' + esc(c.front) + '</div>';
+        html += '<div style="font-size:12px;color:var(--text2)">' + esc(c.back) + '</div>';
+        if (c.example) html += '<div style="font-size:11px;color:var(--text3);font-style:italic">"' + esc(c.example) + '"</div>';
+        html += '</div>';
+        html += '<button class="btn-del" style="font-size:11px;padding:4px 7px" data-cid="' + c.id + '" onclick="deleteDcard(this.getAttribute(\'data-cid\'))">✕</button>';
+        html += '</div>';
+      }
+    }
+    html += '</div></div>';
+  }
+  el.innerHTML = html;
+}
+
+function toggleDeckCards(deckId) {
+  var el = document.getElementById('dcards-' + deckId);
+  if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+function showDeckForm() {
+  document.getElementById('deck-form').style.display = 'block';
+  document.getElementById('deck-name-inp').focus();
+}
+
+function saveDeck() {
+  var name = document.getElementById('deck-name-inp').value.trim();
+  if (!name) return;
+  DECKS.push({ id: 'dk' + Date.now(), name: name, createdAt: Date.now() });
+  saveDecks();
+  document.getElementById('deck-form').style.display = 'none';
+  document.getElementById('deck-name-inp').value = '';
+  renderDecks();
+}
+
+function deleteDeck(id) {
+  DECKS = DECKS.filter(function(d) { return d.id !== id; });
+  DCARDS = DCARDS.filter(function(c) { return c.deckId !== id; });
+  saveDecks(); saveDcards(); renderDecks();
+}
+
+function openCardForm(deckId) {
+  activeDeckId = deckId;
+  var d = DECKS.filter(function(x) { return x.id === deckId; })[0];
+  document.getElementById('card-form-title').textContent = 'Nueva tarjeta — ' + (d ? d.name : '');
+  document.getElementById('card-front-inp').value = '';
+  document.getElementById('card-back-inp').value = '';
+  document.getElementById('card-example-inp').value = '';
+  document.getElementById('card-form').style.display = 'block';
+  document.getElementById('card-front-inp').focus();
+}
+
+function saveCard() {
+  var front = document.getElementById('card-front-inp').value.trim();
+  var back = document.getElementById('card-back-inp').value.trim();
+  if (!front || !back) { alert('Rellena al menos frente y reverso'); return; }
+  DCARDS.push({
+    id: 'dc' + Date.now(), deckId: activeDeckId,
+    front: front, back: back,
+    example: document.getElementById('card-example-inp').value.trim(),
+    ef: 2.5, interval: 1, reps: 0,
+    nextReview: new Date().toISOString(), createdAt: Date.now()
+  });
+  saveDcards();
+  document.getElementById('card-form').style.display = 'none';
+  renderDecks();
+}
+
+function deleteDcard(id) {
+  DCARDS = DCARDS.filter(function(c) { return c.id !== id; });
+  saveDcards(); renderDecks();
+}
+
+// ══ DECK REVIEW ══
+function startDeckReview(deckId) {
+  var cards = DCARDS.filter(function(c) { return c.deckId === deckId; });
+  var due = cards.filter(function(c) { return new Date(c.nextReview || 0) <= new Date(); });
+  deckQueue = due.length ? due : cards.slice(0, 20);
+  deckIdx = 0;
+  var area = document.getElementById('deck-review-area');
+  area.scrollIntoView({ behavior: 'smooth' });
+  renderDeckCard();
+}
+
+function renderDeckCard() {
+  var area = document.getElementById('deck-review-area');
+  if (deckIdx >= deckQueue.length) {
+    area.innerHTML = '<div class="empty"><div class="empty-ico">🎉</div><div style="font-size:18px;font-weight:700;color:var(--green);margin-bottom:8px">¡Completado!</div><div>Has repasado ' + deckQueue.length + ' tarjetas.</div></div>';
+    return;
+  }
+  var c = deckQueue[deckIdx];
+  var pct = Math.round((deckIdx / deckQueue.length) * 100);
+  area.innerHTML =
+    '<div class="fc-progress" style="margin-top:14px">Tarjeta ' + (deckIdx + 1) + ' de ' + deckQueue.length + '</div>' +
+    '<div class="pbar" style="margin-bottom:16px"><div class="pfill" style="width:' + pct + '%"></div></div>' +
+    '<div class="fc-scene">' +
+      '<div class="fc" id="dfc" onclick="flipDfc()">' +
+        '<div class="fc-f">' +
+          '<div class="fc-lbl">¿Sabes la respuesta?</div>' +
+          '<div class="fc-word">' + esc(c.front) + '</div>' +
+          '<div class="fc-tap">Toca para ver</div>' +
+        '</div>' +
+        '<div class="fc-b">' +
+          '<div class="fc-lbl">Respuesta</div>' +
+          '<div class="fc-trans">' + esc(c.back) + '</div>' +
+          (c.example ? '<div class="fc-hint" style="margin-top:8px;font-style:italic">&ldquo;' + esc(c.example) + '&rdquo;</div>' : '') +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="rrow" id="dfc-ratings" style="display:none">' +
+      '<button class="rbtn rb-hard" onclick="rateDfc(1)">😓 Difícil<br><span style="font-size:11px;font-weight:400">Mañana</span></button>' +
+      '<button class="rbtn rb-ok"   onclick="rateDfc(3)">🤔 Regular<br><span style="font-size:11px;font-weight:400">En 3 días</span></button>' +
+      '<button class="rbtn rb-easy" onclick="rateDfc(5)">😊 Fácil<br><span style="font-size:11px;font-weight:400">Crece solo</span></button>' +
+    '</div>';
+}
+
+function flipDfc() {
+  var card = document.getElementById('dfc');
+  if (card) card.classList.add('flip');
+  var r = document.getElementById('dfc-ratings');
+  if (r) r.style.display = 'flex';
+}
+
+function rateDfc(q) {
+  var c = deckQueue[deckIdx];
+  sm2deck(c, q);
+  saveDcards();
+  deckIdx++;
+  renderDeckCard();
+}
+
+// ══ PRELOAD TECH CONTENT (first time only) ══
+(function() {
+  if (localStorage.getItem('lm_tech_preloaded')) return;
+  localStorage.setItem('lm_tech_preloaded', '1');
+
+  // Add tech texts
+  var techTexts = [
+    { id: Date.now()+1, title: 'What is Automation?', body: 'Automation is the use of technology to perform tasks with minimal human intervention. In software development, automation refers to using scripts, tools, and workflows to execute repetitive tasks automatically. Continuous integration pipelines automate the testing and deployment of code. Developers use automation to reduce errors, save time, and increase efficiency. Tools like n8n, Zapier, and Make allow users to build automated workflows without writing code. These platforms connect different applications through APIs and triggers. A trigger is an event that starts a workflow, such as receiving an email or a new row in a spreadsheet. Each step in the workflow processes or transforms the data before passing it to the next step.' },
+    { id: Date.now()+2, title: 'Understanding APIs', body: 'An API, or Application Programming Interface, is a set of rules that allows different software applications to communicate with each other. When you use an app on your phone, the app connects to a server via an API to retrieve or send data. REST APIs use HTTP requests to perform operations: GET retrieves data, POST creates new data, PUT updates existing data, and DELETE removes data. Authentication is a critical part of working with APIs. Most APIs require a token or key to verify the identity of the caller. The response from an API is usually formatted as JSON. Webhooks allow one application to notify another when an event occurs, rather than constantly polling for updates.' },
+    { id: Date.now()+3, title: 'Programming Concepts', body: 'Programming is the process of writing instructions that a computer can execute. A variable stores a value that can be referenced and changed throughout a program. A function is a reusable block of code that performs a specific task. Functions take inputs called parameters and return an output. A loop repeats a block of code until a condition is met. Conditional statements allow a program to make decisions based on data. Debugging is the process of finding and fixing errors, called bugs, in a program. Version control systems like Git track changes to code over time and allow multiple developers to collaborate on the same project.' }
+  ];
+  techTexts.forEach(function(t) { TEXTS.push(t); });
+  saveT();
+
+  // Add tech vocab
+  var techVocab = [
+    ['automation','automatización','Automation saves time.'],
+    ['workflow','flujo de trabajo','Build an automated workflow.'],
+    ['trigger','desencadenador','A trigger starts the workflow.'],
+    ['deploy','desplegar','We deploy code on Fridays.'],
+    ['debug','depurar','I need to debug this script.'],
+    ['variable','variable','Store the value in a variable.'],
+    ['function','función','This function returns a number.'],
+    ['loop','bucle','The loop runs 10 times.'],
+    ['token','token / clave de acceso','Use a token to authenticate.'],
+    ['webhook','webhook','The webhook fires on new data.'],
+    ['endpoint','punto de acceso','Call this API endpoint.'],
+    ['request','petición','Send a GET request.'],
+    ['response','respuesta','The response is in JSON format.'],
+    ['authenticate','autenticar','Authenticate with your API key.'],
+    ['repository','repositorio','Push the code to the repository.'],
+    ['refactor','refactorizar','We need to refactor this code.'],
+    ['iterate','iterar','We iterate quickly on feedback.'],
+    ['scalable','escalable','Build a scalable system.'],
+    ['dependency','dependencia','Install all dependencies first.'],
+    ['environment','entorno','Set up your development environment.']
+  ];
+  var existingWords = {};
+  WORDS.forEach(function(w) { existingWords[w.word.toLowerCase()] = true; });
+  techVocab.forEach(function(item) {
+    if (!existingWords[item[0]]) {
+      WORDS.push({ id: Date.now()+Math.random(), word: item[0], trans: item[1], ctx: item[2], status: 'new', reviews: 0, nextReview: new Date().toISOString(), fromText: 'Tech Preload' });
+    }
+  });
+  saveW();
+
+  // Add preloaded decks
+  var d1id = 'dk_prog_' + Date.now();
+  var d2id = 'dk_pv_' + Date.now();
+  var d3id = 'dk_gram_' + Date.now();
+  DECKS = [
+    { id: d1id, name: '💻 Programación & Dev', createdAt: Date.now() },
+    { id: d2id, name: '🔗 Phrasal Verbs Tech', createdAt: Date.now() },
+    { id: d3id, name: '📝 Gramática esencial', createdAt: Date.now() }
+  ];
+  saveDecks();
+
+  var preCards = [
+    [d1id,'to deploy','desplegar (poner en producción)','We deploy every Friday.'],
+    [d1id,'to debug','depurar / buscar errores','I spent hours debugging.'],
+    [d1id,'to refactor','refactorizar el código','We need to refactor this.'],
+    [d1id,'to implement','implementar','Can you implement this feature?'],
+    [d1id,'bottleneck','cuello de botella','The DB is a bottleneck.'],
+    [d1id,'legacy code','código heredado antiguo','This legacy code is hard to read.'],
+    [d1id,'to scale','escalar / crecer','We need to scale the system.'],
+    [d1id,'overhead','sobrecarga','There is too much overhead.'],
+    [d1id,'to mock','simular para pruebas','We mock the API in tests.'],
+    [d1id,'boilerplate','código repetitivo base','Too much boilerplate here.'],
+    [d2id,'to set up','configurar / instalar','Set up the environment first.'],
+    [d2id,'to roll back','revertir cambios','We rolled back the deployment.'],
+    [d2id,'to back up','hacer copia de seguridad','Back up your data first.'],
+    [d2id,'to spin up','lanzar / iniciar un servidor','Spin up a new instance.'],
+    [d2id,'to opt in / opt out','unirse o salirse de algo','Users can opt out anytime.'],
+    [d2id,'to plug in','conectar / integrar','Plug in any payment provider.'],
+    [d2id,'to wrap up','finalizar / concluir','Let us wrap up this meeting.'],
+    [d2id,'to look up','buscar información','Look up the documentation.'],
+    [d2id,'to log in','iniciar sesión','Log in with your credentials.'],
+    [d2id,'to break down','desglosar en partes','Break down the task.'],
+    [d3id,'Present Perfect','have/has + participio — pasado con resultado presente','I have deployed the update.'],
+    [d3id,'Passive Voice','to be + participio — el sujeto recibe la acción','The data is stored in the database.'],
+    [d3id,'Conditional Type 1','if + present, will + inf — situación futura real','If you push, the tests will run.'],
+    [d3id,'Modal: should','consejo o recomendación','You should write unit tests.'],
+    [d3id,'Modal: might','posibilidad — menos seguro que may','This might cause a bug.'],
+    [d3id,'used to','hábito del pasado que ya no ocurre','We used to deploy manually.'],
+    [d3id,'Gerund vs Infinitive','-ing vs to + verb según el verbo','I enjoy coding. I want to learn.'],
+    [d3id,'Articles a/an/the','a/an primera mención, the conocido','Deploy the app to a server.']
+  ];
+  var t = Date.now();
+  preCards.forEach(function(item, i) {
+    DCARDS.push({ id: 'dc_pre_' + (t + i), deckId: item[0], front: item[1], back: item[2], example: item[3] || '', ef: 2.5, interval: 1, reps: 0, nextReview: new Date().toISOString(), createdAt: t + i });
+  });
+  saveDcards();
+})();
+
+</script>
+</body>
+</html>
